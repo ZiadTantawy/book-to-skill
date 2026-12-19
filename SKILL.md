@@ -390,6 +390,8 @@ Use the answer to weight what gets highlighted in the SKILL.md Core section.
 
 `DEPTH` and `BOOK_TYPE` together set the per-chapter token budget in Step 7. Do **not** ask a separate "study vs reference" question — it is inferred here. (In Modes 2/3, where Step 4 is skipped, default `DEPTH=study`.)
 
+**Learning mode (`LEARNING`, default `on`, no extra prompt):** the generated skill also teaches the user — it asks before applying the book's ideas, and offers study, review and progress. Set `LEARNING=off` only if the user says "no learning" or `BOOK_TO_SKILL_LEARNING=off`. Add one line to the question above: "Learning mode is on — the skill will also teach you the book. Say 'no learning' to skip it." When `LEARNING=on`, read `references/learning-mode.md` once and apply its additions in Steps 7, 8, 9, 10 and Update/Fold-in.
+
 ---
 
 ## Step 5 — Determine skill name
@@ -530,6 +532,8 @@ Create `$SKILLS_HOME/<skill_name>/chapters/ch<NN>-<slug>.md` using the structure
 - **<Concept>**: <external concept or standard it connects with>
 ```
 
+When `LEARNING=on`, end each chapter file with the `## Check yourself` section from `references/learning-mode.md`.
+
 ---
 
 ## Step 8 — Generate supporting files
@@ -562,6 +566,9 @@ Avoid: bare term→definition rows (that's the glossary), and prose paragraphs (
 
 - Format mostly as compact tables and decision rules; the content you'd want on a single printed page kept beside you while working.
 - Max 1,200 tokens.
+
+### concepts.md and learning.md *(LEARNING=on only)*
+Generate `concepts.md` and copy `learning.md` as described in `references/learning-mode.md`.
 
 ---
 
@@ -636,6 +643,8 @@ or ask the agent directly.
 ```
 
 *(For Mode 2 Search & Read, omit the `Full text:` line and append the provenance & coverage summary from `references/search-and-read.md` under `Scope & Limits`.)*
+
+*(When `LEARNING=on`, also apply the Step 9 additions in `references/learning-mode.md`: the description suffix, the `## Teaching protocol` block right after the `**Author**:` line, and two Supporting Files lines.)*
 
 ---
 
@@ -744,6 +753,8 @@ Usage:
   Ask for <skill_name>                  → load core frameworks
   Ask <skill_name> about <topic>        → find and explain a topic
   Ask <skill_name> for ch<N>            → dive into a specific chapter
+
+<if LEARNING=on: add the concepts.md/learning.md and study/review/progress lines from references/learning-mode.md>
 
 Discoverable by: <only what is true for the chosen destination — see below>
 
@@ -870,6 +881,8 @@ For each new or revised chapter:
   - Read existing `$SKILLS_HOME/<skill_name>/cheatsheet.md`.
   - Extract new comparison rules, decision tables, or parameter guides.
   - Integrate them cleanly into the cheatsheet structure.
+
+- **Learning files**: apply the Update / Fold-in rules in `references/learning-mode.md` (keep every `concepts.md` id; never touch `~/.book-to-skill/progress/`).
 
 ### 5. Re-generate the Master SKILL.md
 Update the master skill file `$SKILLS_HOME/<skill_name>/SKILL.md`:
