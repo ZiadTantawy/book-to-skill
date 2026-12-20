@@ -582,7 +582,7 @@ Create `$SKILLS_HOME/<skill_name>/SKILL.md`:
 ```markdown
 ---
 name: <skill_name>
-description: "Knowledge base from \"<Full Title>\" by <Author(s)>. Use when applying <author>'s frameworks for <key topics, 3–6 terms>, studying the book, or referencing its concepts."
+description: "Use for any question or decision about <the kinds of question the book answers, in the words a user would type: 8–14 concrete topics>, even a short one and even when no book is named. Grounds the answer in <Author>'s <Short Title> (<year>) and can teach the book (study, review, progress). Not for everyday coding, commands, git, debugging or ops questions."
 ---
 
 <!-- argument-hint: [topic, framework name, or chapter number] -->
@@ -641,6 +641,8 @@ combine with project-specific tools. For topics beyond this book, check related 
 or ask the agent directly.
 <if images_dropped > 5: state that N source images were not read>
 ```
+
+**Description rule (tested 2026-12-20):** lead with the questions the skill answers, not the book. "Knowledge base from <book>…" loaded for 3 of 8 matching questions; a question-first description with a "Not for everyday coding…" line loaded for 8 of 8 and for none of 6 unrelated prompts. Keep it under ~550 characters.
 
 *(For Mode 2 Search & Read, omit the `Full text:` line and append the provenance & coverage summary from `references/search-and-read.md` under `Scope & Limits`.)*
 
